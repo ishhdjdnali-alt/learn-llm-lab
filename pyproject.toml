@@ -7,7 +7,10 @@ authors = [
     { name = "Amir", email = "amiretaat2002@gmail.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "openai>=3.60.0",
+    "python-dotenv>=1.2.4",
+]
 
 [project.scripts]
 chatbot = "chatbot:main"
