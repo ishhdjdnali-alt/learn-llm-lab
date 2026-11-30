@@ -1,2 +1,34 @@
+import dotenv
+import os
+from openai import OpenAI
+dotenv.load_dotenv()
+
+llm=OpenAI(
+        api_key=os.getenv("OPENAI_API_KEY"),
+        base_url="https://api.groq.com/openai/v1"
+)
+messages=[]
+
+def bot(message):
+    messages.append({'role':'user','content':message})
+    response=llm.chat.completions.create(
+        model='openai/gpt-oss-20b',
+        messages=messages,
+        temperature=1,
+        max_tokens=100
+        )
+    response_text=response.choices[0].message.content
+    messages.append({'role':'assistant','content':response_text})
+    return response_text
+def chat():
+        while True:
+            user_input=input("ask something (type 'q' to terminate)")
+            if user_input.strip().lower() == 'q':
+                print('good luck')
+                break
+            bot_answer=bot(user_input)
+            print(bot_answer)
+
 def main() -> None:
-    print("Hello from chatbot!")
+    chat()
+
