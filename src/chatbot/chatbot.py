@@ -1,14 +1,14 @@
 import dotenv
 import os
 from openai import OpenAI
-
+import tiktoken
 dotenv.load_dotenv()
 
 
 class Chatbot:
 
     def __init__(self) -> None:
-        self.messages=[]
+        self.messages=[{'role':'system','content':'you are a helpful assistant.'}] 
         self.llm=OpenAI(
             api_key=os.getenv("OPENAI_API_KEY"),
             base_url="https://api.groq.com/openai/v1"
@@ -34,17 +34,25 @@ class Chatbot:
 
 
     def chat(self):
+
+        encoding = tiktoken.get_encoding('cl100k_base')
+
         while True:
             user_input=input("ask something (type 'q' to terminate)")
             if user_input.strip().lower() == 'q':
                 print('good luck')
                 break
+            token_count = len(encoding.encode(user_input))
+            if token_count > 10 :
+                print('your prompt exceed the limit. try a shorter one please.')
+                continue
+
             bot_answer=self.bot(user_input)
             print(bot_answer)
-
+            
     def report(self):
         for message in self.messages:
-            print(message)
+            print(message['content'])
         print(f"Consumed tokens:{self.total_tokens}")
         print(f"${(self.input_tokens * 0.05 + self.output_tokens * 0.8)/1_000_000}")
 
