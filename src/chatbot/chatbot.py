@@ -49,6 +49,9 @@ class Chatbot:
 
             bot_answer=self.bot(user_input)
             print(bot_answer)
+            if self.total_tokens > 300:
+                print('Unfortunately you exceeded the total token limit for today.')
+                break
             
     def report(self):
         for message in self.messages:
